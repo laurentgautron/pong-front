@@ -24,4 +24,4 @@ jobs:
       - name: afficher le secret
         env:
           SECRET: ${{ secrets.MON_SECRET }}
-        run: echo "SECRET"
+        run: echo "$SECRET"
