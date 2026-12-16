@@ -23,5 +23,5 @@ jobs:
           path: test-result.json
       - name: afficher le secret
         env:
-          SECRET: ${{ MON_SECRET }}
+          SECRET: ${{ secrets.MON_SECRET }}
         run: echo "SECRET"
