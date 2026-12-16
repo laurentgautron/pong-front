@@ -21,3 +21,7 @@ jobs:
         with:
           name: results-test-front
           path: test-result.json
+      - name: afficher le secret
+        env:
+          SECRET: ${{ MON_SECRET }}
+        run: echo "SECRET"
