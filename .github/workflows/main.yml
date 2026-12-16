@@ -1,0 +1,18 @@
+name: CI
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout du code
+        uses: actions/checkout@v6.1.0
+      - name: installer node
+        uses: actions/setup-node@v7.2.0
+      - name: installer les dépendances
+        run: npm ci
+      - name: lancer les tests
+        run: npm run test
