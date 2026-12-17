@@ -1,0 +1,38 @@
+name: CI
+on:
+  push:
+    branches:
+      - develop
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: checkout du code
+        uses: actions/checkout@v6.1.0
+      - name: installer node
+        uses: actions/setup-node@v7.2.0
+      - name: installer les dépendances
+        run: npm ci
+      - name: lancer les tests
+        run: npm run test -- --run --reporter=json --outputFile=test-result.json
+      - name: uploader les tests
+        uses: actions/upload-artifact@v4
+        with:
+          name: results-test-front
+          path: test-result.json
+      - name: afficher le secret
+        env:
+          SECRET: ${{ secrets.MON_SECRET }}
+        run: echo "$SECRET"
+
+  create_pr:
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout du code
+        uses: actions/checkout@v6.1.0
+      - name: lancement d'une pr
+        run: gh pr create --base main --head ${{github.ref_name}} --title "pull request de develop" --body "Les tests ont réussi" || true
+        env:
+          GH_TOKEN: ${{secrets.GITHUB_TOKEN}}
