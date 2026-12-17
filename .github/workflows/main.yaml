@@ -21,3 +21,18 @@ jobs:
         with:
           name: results-test-front
           path: test-result.json
+      - name: afficher le secret
+        env:
+          SECRET: ${{ secrets.MON_SECRET }}
+        run: echo "$SECRET"
+
+  create_pr:
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout du code
+        uses: actions/checkout@v6.1.0
+      - name: lancement d'une pr
+        run: gh pr create --base main --head ${{github.ref_name}} --title "pull request de develop" --body "Les tests ont réussi" || true
+        env:
+          GH_TOKEN: ${{secrets.GITHUB_TOKEN}}

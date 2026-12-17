@@ -1,0 +1,8 @@
+name: lancement deploiement
+on:
+	pull_request:
+		branches:
+			- main
+
+
+
