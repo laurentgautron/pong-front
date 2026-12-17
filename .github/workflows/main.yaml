@@ -35,4 +35,4 @@ jobs:
       - name: lancement d'une pr
         run: gh pr create --base main --head ${{github.ref_name}} --title "pull request de develop" --body "Les tests ont réussi" || true
         env:
-          GH_TOKEN: ${{secrets.GITHUB_TOKEN}}
+          GH_TOKEN: ${{secrets.SECRET_DEVELOP}}
