@@ -1,4 +1,5 @@
 name: lancement deploiement
+
 on:
   pull_request:
     branches:
@@ -6,12 +7,14 @@ on:
 
 jobs:
   deploy:
-  runs-on: ubuntu-24.04
-  steps:
-    - name: lancement du workflow pong-infra
-      run: gh workflow run success.yaml --repo laurentgautron/pong-infra --ref main
-			env:
-				GH_TOKEN: ${{secrets.SECRET_DEVELOP}}
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: lancement du workflow pong-infra
+        run: gh workflow run success.yaml --repo laurentgautron/pong-infra --ref main
+        env:
+          GH_TOKEN: ${{ secrets.SECRET_DEVELOP }}
+	  
 
 
 
