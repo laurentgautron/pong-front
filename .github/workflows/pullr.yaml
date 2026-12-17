@@ -1,15 +1,15 @@
 name: lancement deploiement
 on:
-	pull_request:
-		branches:
-			- main
+  pull_request:
+    branches:
+      - main
 
 jobs:
-	deploy:
-		runs-on: ubuntu-24.04
-		steps:
-			- name: lancement du workflow pong-infra
-			  run: gh workflow run workflow.yaml --repo laurentgautron/pong-infra --ref main
+  deploy:
+  runs-on: ubuntu-24.04
+  steps:
+    - name: lancement du workflow pong-infra
+      run: gh workflow run workflow.yaml --repo laurentgautron/pong-infra --ref main
 
 
 
